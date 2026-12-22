@@ -1,0 +1,15 @@
+MELI / DATA — MUSIC CREDITS
+
+“Meanwhile” by Scott Buckley — released under CC BY 4.0.
+Artist: https://www.scottbuckley.com.au/
+Original track: https://www.scottbuckley.com.au/library/meanwhile/
+
+“Safe Passage” by JHawk — released under CC BY 4.0.
+Original track: https://jhawk-studios.itch.io/ocean-music-free-music
+
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Both tracks are full-length, with volume/dynamic range normalized and MP3 encoding compressed for web use. The original musical compositions and sequencing are unchanged. The music starts only after a visitor presses Play.
+
+Deployment: Upload index.html, the audio/ folder with both MP3s, and this credits file to the root of the existing GitHub Pages repository. Preserve the audio filenames and folder structure. No external hosting of the audio is required.
