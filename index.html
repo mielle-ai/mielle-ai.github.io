@@ -707,35 +707,72 @@ html.meli-dark,html.meli-dark body{background:#0b1422;color-scheme:dark}
 </style>
 
 <style>
-/* Soundscape — opt-in background music */
-#meli-index .meli-soundscape{width:100%;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:12px 15px;display:grid;gap:9px}
-#meli-index .meli-soundscape .audio-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
-#meli-index .meli-soundscape .audio-label{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--ink);font-weight:500;letter-spacing:.045em}
-#meli-index .meli-soundscape .audio-label svg{width:18px;height:18px;flex:none;stroke:currentColor}
-#meli-index .meli-soundscape .audio-play{height:36px;min-width:84px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:4px;background:var(--ice);color:var(--ink);cursor:pointer;font:500 12px Inter,Arial,sans-serif;padding:0 10px}
-#meli-index .meli-soundscape .audio-play svg{width:13px;height:13px;fill:currentColor;flex:none}
-#meli-index .meli-soundscape .audio-play:hover{border-color:#86a6c9}
-#meli-index .meli-soundscape .audio-track{flex:1 1 240px;min-width:0}
-#meli-index .meli-soundscape select{height:36px;width:100%;min-width:0;max-width:100%;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:500 12px Inter,Arial,sans-serif;padding:0 8px;cursor:pointer}
-#meli-index .meli-soundscape .audio-volume{display:flex;align-items:center;gap:8px;flex:0 1 230px;min-width:150px;max-width:100%}
-#meli-index .meli-soundscape .audio-volume label{white-space:nowrap}
-#meli-index .meli-soundscape input[type=range]{width:100%;min-width:45px;flex:1;margin:0;accent-color:#527eaf;cursor:pointer}
-#meli-index .meli-soundscape output{min-width:35px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
-#meli-index .meli-soundscape .audio-credits{font-size:11px;line-height:1.55;color:var(--muted);margin:0}
-#meli-index .meli-soundscape .audio-credits a{text-decoration:underline;text-underline-offset:2px}
-#meli-index .meli-soundscape .audio-message{font-size:12px;margin:0;color:var(--muted)}
-#meli-index .meli-soundscape :is(button,select,input,a):focus-visible{outline:2px solid #638ebd;outline-offset:3px}
-#meli-index[data-theme=dark] .meli-soundscape{color-scheme:dark}
-#meli-index[data-theme=dark] .meli-soundscape input[type=range]{accent-color:#abc9ef}
-@media(max-width:620px){
- #meli-index .meli-soundscape{padding:11px;gap:10px}
- #meli-index .meli-soundscape .audio-label{width:100%}
- #meli-index .meli-soundscape .audio-play{min-width:79px;height:42px}
- #meli-index .meli-soundscape .audio-track{flex:1 1 130px;min-width:0}
- #meli-index .meli-soundscape select{height:42px}
- #meli-index .meli-soundscape .audio-volume{flex:1 1 100%;max-width:none}
- #meli-index .meli-soundscape input[type=range]{min-height:32px}
+/* Dewdrop — unobtrusive, opt-in ambient music dock */
+#meli-index{margin-bottom:var(--dewdrop-space,72px)}
+#meli-index .meli-soundscape{
+ --dew-bg:#f9fbff;--dew-line:#b8cbe1;--dew-ink:#263d59;--dew-sub:#5d7391;--dew-accent:#557eaf;--dew-track:#dce7f4;--dew-control:#e8eff9;--dew-shadow:0 8px 28px #304a7030;
+ position:fixed;z-index:80;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:min(322px,calc(100vw - 36px));max-width:100%;padding:11px 12px 10px;
+ background:var(--dew-bg);color:var(--dew-ink);border:1px solid var(--dew-line);border-radius:16px;box-shadow:var(--dew-shadow);display:grid;gap:7px;box-sizing:border-box;
 }
+#meli-index[data-theme=dark] .meli-soundscape{--dew-bg:#152235;--dew-line:#425a7c;--dew-ink:#e2edfb;--dew-sub:#a5bbd8;--dew-accent:#a4c8f2;--dew-track:#324762;--dew-control:#273b57;--dew-shadow:0 8px 30px #0208116b;color-scheme:dark}
+#meli-index .meli-soundscape .dew-row{display:flex;align-items:center;gap:7px;min-width:0}
+#meli-index .meli-soundscape .dew-cover{position:relative;flex:0 0 44px;width:44px;height:44px;border:1px solid #b8c7e5;border-radius:50%;overflow:hidden;background:
+ radial-gradient(ellipse at 27% 22%,#fff9f5 0%,#f2d9e6aa 15%,transparent 42%),
+ repeating-radial-gradient(ellipse at 63% 70%,#f0f5ff20 0%,#ecf2ff8c 2%,#b4c7ec55 4%,transparent 8%,#6b9dbb20 11%),
+ linear-gradient(130deg,#e1d9ef 0%,#b6cce6 42%,#86b3d3 76%,#e7eef9 100%);
+ box-shadow:inset 0 0 12px #ffffff70
+}
+#meli-index .meli-soundscape .dew-cover[data-track="1"]{background:radial-gradient(ellipse at 30% 26%,#f9f4ed90 0%,#c6eadb50 28%,transparent 44%),repeating-radial-gradient(ellipse at 70% 28%,#edfbfc77 0%,#b0d7e880 3%,transparent 6%,#70abb733 9%),linear-gradient(155deg,#c1e2e0,#99c6d8 52%,#749db8)}
+#meli-index[data-theme=dark] .meli-soundscape .dew-cover{border-color:#748aab;filter:brightness(.83) saturate(.9)}
+#meli-index .meli-soundscape .dew-track-info{flex:1 1 0;min-width:0;line-height:1.27}
+#meli-index .meli-soundscape .dew-title{font:600 13px/1.2 Inter,Arial,sans-serif;color:var(--dew-ink);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;display:block}
+#meli-index .meli-soundscape .dew-artist{font:11px/1.35 Inter,Arial,sans-serif;color:var(--dew-sub);display:block;margin-top:3px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#meli-index .meli-soundscape .dew-icon-btn{flex:none;width:31px;height:34px;padding:0;display:grid;place-items:center;border:0;border-radius:8px;color:var(--dew-ink);background:transparent;cursor:pointer;transition:background .15s}
+#meli-index .meli-soundscape .dew-icon-btn:hover{background:var(--dew-control)}
+#meli-index .meli-soundscape .dew-icon-btn svg{width:16px;height:16px;display:block;fill:currentColor}
+#meli-index .meli-soundscape .dew-play{width:34px;height:34px;border-radius:50%;background:var(--dew-control);color:var(--dew-accent)}
+#meli-index .meli-soundscape .dew-play:hover{background:var(--dew-track)}
+#meli-index .meli-soundscape .dew-collapse{width:26px;color:var(--dew-sub)}
+#meli-index .meli-soundscape .dew-collapse svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#meli-index .meli-soundscape .dew-details{display:grid;gap:6px;min-width:0}
+#meli-index .meli-soundscape .dew-seek{display:flex;align-items:center;gap:7px;min-width:0;color:var(--dew-sub);font:10px/1.2 'IBM Plex Mono',Consolas,monospace;font-variant-numeric:tabular-nums}
+#meli-index .meli-soundscape .dew-seek time{min-width:30px;white-space:nowrap}
+#meli-index .meli-soundscape input[type=range]{display:block;min-width:0;flex:1;appearance:none;-webkit-appearance:none;outline-offset:3px;height:20px;background:transparent;margin:0;cursor:pointer;--dew-pct:0%;width:100%}
+#meli-index .meli-soundscape input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:20px;background:linear-gradient(to right,var(--dew-accent) 0%,var(--dew-accent) var(--dew-pct),var(--dew-track) var(--dew-pct),var(--dew-track) 100%)}
+#meli-index .meli-soundscape input[type=range]::-moz-range-track{height:4px;border-radius:20px;background:var(--dew-track)}
+#meli-index .meli-soundscape input[type=range]::-moz-range-progress{height:4px;border-radius:20px;background:var(--dew-accent)}
+#meli-index .meli-soundscape input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;border:0;width:10px;height:10px;margin-top:-3px;border-radius:50%;background:var(--dew-accent);box-shadow:0 0 0 1px var(--dew-bg)}
+#meli-index .meli-soundscape input[type=range]::-moz-range-thumb{border:0;width:10px;height:10px;border-radius:50%;background:var(--dew-accent)}
+#meli-index .meli-soundscape input[type=range]:disabled{cursor:default;opacity:.72}
+#meli-index .meli-soundscape .dew-bottom{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#meli-index .meli-soundscape .dew-volume{display:flex;align-items:center;gap:7px;min-width:0;flex:1;max-width:150px;color:var(--dew-sub)}
+#meli-index .meli-soundscape .dew-volume label{display:grid;place-items:center}
+#meli-index .meli-soundscape .dew-volume svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+#meli-index .meli-soundscape .dew-volume output{font:10px/1.2 'IBM Plex Mono',Consolas,monospace;color:var(--dew-sub);min-width:29px;text-align:right;font-variant-numeric:tabular-nums}
+#meli-index .meli-soundscape .dew-credit-toggle{padding:5px 0 5px 5px;font:11px Inter,Arial,sans-serif;white-space:nowrap;border:0;background:transparent;color:var(--dew-sub);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#meli-index .meli-soundscape .dew-credits{margin:0;padding-top:9px;border-top:1px solid var(--dew-line);display:grid;gap:5px;color:var(--dew-sub);font:11px/1.5 Inter,Arial,sans-serif}
+#meli-index .meli-soundscape .dew-credits a,#meli-index .dewdrop-footer-credit a{text-decoration:underline;text-underline-offset:2px}
+#meli-index .meli-soundscape .dew-credits a{color:var(--dew-ink)}
+#meli-index .meli-soundscape .audio-message{margin:0;font:11px/1.5 Inter,Arial,sans-serif;color:var(--dew-sub)}
+#meli-index .meli-soundscape .dew-launcher{display:none;color:var(--dew-ink);font:500 12px Inter,Arial,sans-serif;white-space:nowrap;align-items:center;gap:7px;border:0;background:transparent;padding:0 2px;cursor:pointer}
+#meli-index .meli-soundscape .dew-launcher svg{width:17px;height:17px;fill:none;stroke:var(--dew-accent);stroke-width:1.5;stroke-linecap:round}
+#meli-index .meli-soundscape.is-collapsed{width:auto;border-radius:30px;padding:5px 7px 5px 12px;gap:0}
+#meli-index .meli-soundscape.is-collapsed :is(.dew-cover,.dew-track-info,.dew-next,.dew-details){display:none}
+#meli-index .meli-soundscape.is-collapsed .dew-launcher{display:flex}
+#meli-index .meli-soundscape.is-collapsed .dew-collapse svg{transform:rotate(180deg)}
+#meli-index .meli-soundscape :is(button,input,a):focus-visible{outline:2px solid var(--dew-accent);outline-offset:3px}
+#meli-index .dewdrop-footer-credit{margin:0;width:100%;font:11px/1.55 Inter,Arial,sans-serif;color:var(--muted)}
+@media(max-width:620px){
+ #meli-index .meli-soundscape{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:min(322px,calc(100vw - 20px))}
+ #meli-index .meli-soundscape.is-collapsed{width:auto}
+ #meli-index .meli-soundscape .dew-icon-btn{width:36px;height:40px}
+ #meli-index .meli-soundscape .dew-play{width:38px;height:38px}
+ #meli-index .meli-soundscape .dew-collapse{width:27px}
+ #meli-index .meli-soundscape .dew-credit-toggle{min-height:32px}
+ #meli-index .meli-soundscape input[type=range]{height:26px}
+}
+@media (prefers-reduced-motion:reduce){#meli-index .meli-soundscape .dew-icon-btn{transition:none}}
+@media print{#meli-index .meli-soundscape{display:none!important}#meli-index{margin-bottom:0!important}}
 </style>
 
 <div id="meli-index" lang="en" data-theme="light">
@@ -836,21 +873,30 @@ html.meli-dark,html.meli-dark body{background:#0b1422;color-scheme:dark}
 <footer class="cv-footer"><button type="button" class="case-back" data-view="home">← RETURN TO PORTFOLIO</button><a class="btn" data-resume target="_blank" rel="noopener noreferrer">Download PDF ↓</a></footer>
 </article>
 <footer class="locale-footer">
-<section class="meli-soundscape" id="meli-soundscape" aria-label="Ambient music player">
+<p class="dewdrop-footer-credit"><span data-dewdrop-text="credits">Music credits:</span> <a href="https://www.scottbuckley.com.au/library/meanwhile/" target="_blank" rel="noopener noreferrer">‘Meanwhile’ by Scott Buckley · www.scottbuckley.com.au</a> · <a href="https://jhawk-studios.itch.io/ocean-music-free-music" target="_blank" rel="noopener noreferrer">‘Safe Passage’ by JHawk</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <span data-dewdrop-text="adjusted">Volume normalized; MP3s compressed for web.</span></p>
+<section class="meli-soundscape is-collapsed" id="meli-soundscape" aria-label="Ambient music player">
  <audio id="meli-audio" preload="none" playsinline></audio>
- <div class="audio-row">
-  <span class="audio-label mono"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2m3-6v12m4-15v18m4-13v8m4-5h1"/></svg><span data-audio-text="heading">Soundscape</span></span>
-  <button type="button" class="audio-play" id="meli-audio-play" aria-label="Play ambient music" aria-pressed="false">
-   <svg viewBox="0 0 16 16" aria-hidden="true"><path id="meli-audio-icon" d="M4 2.5 13 8 4 13.5Z"/></svg><span id="meli-audio-action">Play</span>
-  </button>
-  <div class="audio-track"><select id="meli-audio-track" aria-label="Choose track">
-    <option value="0">Meanwhile — Scott Buckley</option>
-    <option value="1">Safe Passage — JHawk</option>
-  </select></div>
-  <div class="audio-volume mono"><label for="meli-audio-volume" data-audio-text="volume">Volume</label><input type="range" id="meli-audio-volume" min="0" max="100" step="1" value="15"><output id="meli-audio-level" for="meli-audio-volume">15%</output></div>
+ <div class="dew-row">
+  <button type="button" class="dew-launcher" id="dew-launcher" aria-expanded="false" aria-controls="dew-details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2m3-6v12m4-15v18m4-13v8m4-5h1"/></svg><span data-dewdrop-text="music">Music</span></button>
+  <div class="dew-cover" id="dew-cover" data-track="0" aria-hidden="true"></div>
+  <div class="dew-track-info"><span class="dew-title" id="dew-title">Meanwhile</span><span class="dew-artist" id="dew-artist">Scott Buckley</span></div>
+  <button type="button" class="dew-icon-btn dew-play" id="meli-audio-play" aria-label="Play ambient music" title="Play ambient music" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="meli-audio-icon" d="M4 2.5 13 8 4 13.5Z"/></svg></button>
+  <button type="button" class="dew-icon-btn dew-next" id="dew-next" aria-label="Next track" title="Next track"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 11 8 3 13zM12 3h2v10h-2z"/></svg></button>
+  <button type="button" class="dew-icon-btn dew-collapse" id="dew-collapse" aria-label="Expand music player" title="Expand music player" aria-controls="dew-details" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
  </div>
- <p class="audio-credits"><span data-audio-text="credits">Music credits:</span> <a href="https://www.scottbuckley.com.au/library/meanwhile/" target="_blank" rel="noopener noreferrer">‘Meanwhile’ by Scott Buckley · www.scottbuckley.com.au</a> · <a href="https://jhawk-studios.itch.io/ocean-music-free-music" target="_blank" rel="noopener noreferrer">‘Safe Passage’ by JHawk</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <span data-audio-text="adjusted">Volume normalized; MP3s compressed for web.</span></p>
- <p class="audio-message" id="meli-audio-message" role="status" aria-live="polite" hidden></p>
+ <div class="dew-details" id="dew-details">
+  <div class="dew-seek"><time id="dew-time">0:00</time><input id="dew-progress" type="range" min="0" max="325" value="0" step="0.1" aria-label="Playback position" disabled><time id="dew-duration">5:25</time></div>
+  <div class="dew-bottom">
+   <div class="dew-volume"><label for="meli-audio-volume" id="dew-volume-label" title="Volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></svg></label><input type="range" id="meli-audio-volume" min="0" max="100" step="1" value="15" aria-label="Volume"><output id="meli-audio-level" for="meli-audio-volume">15%</output></div>
+   <button class="dew-credit-toggle" id="dew-credit-toggle" type="button" aria-expanded="false" aria-controls="dew-credits" data-dewdrop-text="creditButton">Credits</button>
+  </div>
+  <div class="dew-credits" id="dew-credits" hidden>
+   <a href="https://www.scottbuckley.com.au/library/meanwhile/" target="_blank" rel="noopener noreferrer">‘Meanwhile’ — Scott Buckley · www.scottbuckley.com.au</a>
+   <a href="https://jhawk-studios.itch.io/ocean-music-free-music" target="_blank" rel="noopener noreferrer">‘Safe Passage’ — JHawk</a>
+   <span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <span data-dewdrop-text="adjusted">Volume normalized; MP3s compressed for web.</span></span>
+  </div>
+  <p class="audio-message" id="meli-audio-message" role="status" aria-live="polite" hidden></p>
+ </div>
 </section>
 <p class="locale-note" id="meli-original-language-note" hidden>Las visualizaciones y el PDF del CV originales están en inglés.</p><div class="footer-controls"><div class="theme-control"><span class="mono">Theme</span><div class="locale-toggle" role="group" aria-label="Theme"><button type="button" data-theme-choice="light" aria-pressed="true">Light</button><button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button></div></div><div class="locale-control"><span class="mono">Language</span><div class="locale-toggle" role="group" aria-label="Language"><button type="button" data-language="en" lang="en" aria-pressed="true">English</button><button type="button" data-language="es" lang="es" aria-pressed="false">Español</button></div></div></div></footer>
 <dialog class="image-dialog" id="meli-image-dialog" aria-label="Expanded project visualization"><div class="image-dialog-head"><span class="mono" id="meli-image-title">PROJECT VISUALIZATION</span><button type="button" class="btn" id="meli-image-close">Close ✕</button></div><img id="meli-image-full" alt="Expanded project visualization"></dialog>
@@ -886,12 +932,12 @@ html.meli-dark,html.meli-dark body{background:#0b1422;color-scheme:dark}
    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
    let node;
    while((node=walker.nextNode())){
-     if(!node.parentElement||node.parentElement.closest('script,style,.locale-note,.meli-soundscape'))continue;
+     if(!node.parentElement||node.parentElement.closest('script,style,.locale-note,.meli-soundscape,.dewdrop-footer-credit'))continue;
      if(!originalText.has(node))originalText.set(node,node.nodeValue);
      const desired=tr(originalText.get(node));if(node.nodeValue!==desired)node.nodeValue=desired;
    }
    root.querySelectorAll('[aria-label],[alt],[title]').forEach(el=>{
-     if(el.matches('.media-zoom,[data-media] img,#meli-image-full')||el.closest('.meli-soundscape'))return;
+     if(el.matches('.media-zoom,[data-media] img,#meli-image-full')||el.closest('.meli-soundscape,.dewdrop-footer-credit'))return;
      if(!originalAttrs.has(el))originalAttrs.set(el,{});
      const original=originalAttrs.get(el);
      ['aria-label','alt','title'].forEach(attr=>{
@@ -1137,81 +1183,93 @@ html.meli-dark,html.meli-dark body{background:#0b1422;color-scheme:dark}
  'use strict';
  const root=document.getElementById('meli-index'), section=document.getElementById('meli-soundscape');
  if(!root||!section)return;
- const audio=section.querySelector('#meli-audio'), play=section.querySelector('#meli-audio-play'), action=section.querySelector('#meli-audio-action'), icon=section.querySelector('#meli-audio-icon'), track=section.querySelector('#meli-audio-track'), slider=section.querySelector('#meli-audio-volume'), level=section.querySelector('#meli-audio-level'), message=section.querySelector('#meli-audio-message');
+ const q=(id)=>section.querySelector('#'+id);
+ const audio=q('meli-audio'), play=q('meli-audio-play'), icon=q('meli-audio-icon'), slider=q('meli-audio-volume'), level=q('meli-audio-level'), message=q('meli-audio-message'), next=q('dew-next'), launcher=q('dew-launcher'), collapse=q('dew-collapse'), title=q('dew-title'), artist=q('dew-artist'), cover=q('dew-cover'), seek=q('dew-progress'), time=q('dew-time'), duration=q('dew-duration'), creditToggle=q('dew-credit-toggle'), creditBox=q('dew-credits'), volumeLabel=q('dew-volume-label');
  const sources=/*MELI_AUDIO_START*/["audio/meanwhile.mp3", "audio/safe-passage.mp3"]/*MELI_AUDIO_END*/;
- const labels={en:{heading:'Soundscape',volume:'Volume',credits:'Music credits:',adjusted:'Volume normalized; MP3s compressed for web.',play:'Play',pause:'Pause',playLabel:'Play ambient music',pauseLabel:'Pause ambient music',player:'Ambient music player',track:'Choose track',error:'Music could not play. Please try again.'},es:{heading:'Paisaje sonoro',volume:'Volumen',credits:'Créditos musicales:',adjusted:'Volumen normalizado; MP3 comprimidos para la web.',play:'Reproducir',pause:'Pausar',playLabel:'Reproducir música ambiental',pauseLabel:'Pausar música ambiental',player:'Reproductor de música ambiental',track:'Elegir pista',error:'No se pudo reproducir la música. Inténtalo de nuevo.'}};
- let loaded=-1, desired=false, generation=0, failed=false, context=null, gain=null;
+ const tracks=[{title:'Meanwhile',artist:'Scott Buckley',length:325.83},{title:'Safe Passage',artist:'JHawk',length:208.06}];
+ const labels={
+  en:{music:'Music',credits:'Music credits:',creditButton:'Credits',adjusted:'Volume normalized; MP3s compressed for web.',play:'Play ambient music',pause:'Pause ambient music',player:'Ambient music player',next:'Next track',volume:'Volume',seek:'Playback position',expand:'Expand music player',collapse:'Minimize music player',error:'Music could not play. Please try again.'},
+  es:{music:'Música',credits:'Créditos musicales:',creditButton:'Créditos',adjusted:'Volumen normalizado; MP3 comprimidos para la web.',play:'Reproducir música ambiental',pause:'Pausar música ambiental',player:'Reproductor de música ambiental',next:'Siguiente pista',volume:'Volumen',seek:'Posición de reproducción',expand:'Expandir reproductor',collapse:'Minimizar reproductor',error:'No se pudo reproducir la música. Inténtalo de nuevo.'}
+ };
+ let current=0,loaded=-1,desired=false,generation=0,failed=false,context=null,gain=null,scrubbing=false,collapsed=matchMedia('(max-width:620px)').matches,creditOpen=false;
  function words(){return labels[root.lang==='es'?'es':'en'];}
+ function label(el,value){el.setAttribute('aria-label',value);el.title=value;}
+ function fmt(seconds){const n=Math.max(0,Math.floor(Number.isFinite(seconds)?seconds:0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
+ function rangePaint(el,pct){el.style.setProperty('--dew-pct',Math.min(100,Math.max(0,pct))+'%');}
+ function progress(){
+   const ready=loaded===current&&audio.readyState>=1&&Number.isFinite(audio.duration);
+   const len=ready?audio.duration:tracks[current].length;
+   if(!scrubbing){seek.max=String(len);seek.value=String(ready?Math.min(audio.currentTime,len):0);}
+   seek.disabled=!ready;
+   time.textContent=fmt(Number(seek.value));duration.textContent=fmt(len);
+   seek.setAttribute('aria-valuetext',time.textContent+' / '+duration.textContent);
+   rangePaint(seek,100*Number(seek.value)/len);
+ }
+ function space(){root.style.setProperty('--dewdrop-space',(Math.ceil(section.getBoundingClientRect().height)+35)+'px');}
  function render(){
-   const l=words(), active=desired;
+   const l=words(),active=desired,t=tracks[current];
    section.setAttribute('aria-label',l.player);
-   section.querySelectorAll('[data-audio-text]').forEach(el=>el.textContent=l[el.dataset.audioText]);
-   track.setAttribute('aria-label',l.track);
-   slider.setAttribute('aria-label',l.volume);
-   action.textContent=active?l.pause:l.play;
+   root.querySelectorAll('[data-dewdrop-text]').forEach(el=>el.textContent=l[el.dataset.dewdropText]);
+   title.textContent=t.title;artist.textContent=t.artist;cover.dataset.track=String(current);
    icon.setAttribute('d',active?'M4 3h3v10H4zM9 3h3v10H9z':'M4 2.5 13 8 4 13.5Z');
-   play.setAttribute('aria-label',active?l.pauseLabel:l.playLabel);
-   play.setAttribute('aria-pressed',String(active));
-   level.value=slider.value+'%'; slider.setAttribute('aria-valuetext',slider.value+'%');
-   message.hidden=!failed; message.textContent=failed?l.error:'';
+   label(play,active?l.pause:l.play);play.setAttribute('aria-pressed',String(active));
+   label(next,l.next);label(slider,l.volume);volumeLabel.title=l.volume;label(seek,l.seek);
+   label(collapse,collapsed?l.expand:l.collapse);label(launcher,l.expand);
+   collapse.setAttribute('aria-expanded',String(!collapsed));launcher.setAttribute('aria-expanded',String(!collapsed));
+   section.classList.toggle('is-collapsed',collapsed);
+   creditBox.hidden=!creditOpen;creditToggle.setAttribute('aria-expanded',String(creditOpen));
+   level.value=slider.value+'%';slider.setAttribute('aria-valuetext',slider.value+'%');
+   rangePaint(slider,Number(slider.value));
+   message.hidden=!failed;message.textContent=failed?l.error:'';
+   progress();space();
  }
  function volume(){
    const v=Number(slider.value)/100;
-   if(gain){gain.gain.setTargetAtTime(v,context.currentTime,0.035);}
+   if(gain){gain.gain.setTargetAtTime(v,context.currentTime,.035);}
    else{try{audio.volume=v;audio.muted=v===0;}catch(e){audio.muted=v===0;}}
  }
  function prepareGain(){
-   // iOS may ignore HTMLMediaElement volume. Use Web Audio gain on those browsers.
    const v=Number(slider.value)/100;
    if(!gain&&Math.abs(audio.volume-v)>.01){
      try{
        const AC=window.AudioContext||window.webkitAudioContext;
-       if(AC){
-         context=new AC();
-         gain=context.createGain();
-         gain.gain.value=v;
-         gain.connect(context.destination);
-         context.createMediaElementSource(audio).connect(gain);
-         audio.volume=1;audio.muted=false;
-       }
+       if(AC){context=new AC();gain=context.createGain();gain.gain.value=v;gain.connect(context.destination);context.createMediaElementSource(audio).connect(gain);audio.volume=1;audio.muted=false;}
      }catch(e){gain=null;context=null;}
    }
    if(context?.state==='suspended')context.resume().catch(()=>{});
    volume();
  }
- function clearSource(){
-   loaded=-1;audio.removeAttribute('src');audio.load();
- }
+ function clearSource(){loaded=-1;audio.removeAttribute('src');audio.load();}
  async function start(){
-   const token=++generation, n=Number(track.value);
-   desired=true;failed=false;render();
-   prepareGain();
-   if(loaded!==n){loaded=n;audio.src=sources[n];}
+   const token=++generation;
+   desired=true;failed=false;render();prepareGain();
+   if(loaded!==current){loaded=current;audio.src=sources[current];}
    try{await audio.play();}
-   catch(e){
-     if(token!==generation)return;
-     desired=false;failed=true;clearSource();render();
-   }
+   catch(e){if(token!==generation)return;desired=false;failed=true;clearSource();collapsed=false;render();}
  }
- function stop(){
-   ++generation;desired=false;failed=false;audio.pause();render();
+ function stop(){++generation;desired=false;failed=false;audio.pause();render();}
+ function advance(){
+   const keepPlaying=desired;
+   ++generation;audio.pause();clearSource();failed=false;scrubbing=false;
+   current=(current+1)%tracks.length;
+   if(keepPlaying)start();else render();
  }
+ function setCollapsed(value){collapsed=value;if(value)creditOpen=false;render();}
  play.addEventListener('click',()=>desired?stop():start());
- slider.addEventListener('input',()=>{volume();render();});
- track.addEventListener('change',()=>{
-   const continuePlaying=desired; ++generation;audio.pause();clearSource();failed=false;
-   if(continuePlaying)start();else render();
- });
- audio.addEventListener('ended',()=>{
-   if(!desired)return;
-   track.value=String((Number(track.value)+1)%sources.length);
-   start();
- });
- audio.addEventListener('error',()=>{
-   if(!desired)return;
-   ++generation;desired=false;failed=true;render();
- });
+ next.addEventListener('click',advance);
+ collapse.addEventListener('click',()=>setCollapsed(!collapsed));
+ launcher.addEventListener('click',()=>{setCollapsed(false);collapse.focus();});
+ creditToggle.addEventListener('click',()=>{creditOpen=!creditOpen;render();});
+ slider.addEventListener('input',()=>{volume();rangePaint(slider,Number(slider.value));level.value=slider.value+'%';slider.setAttribute('aria-valuetext',level.value);});
+ seek.addEventListener('input',()=>{scrubbing=true;progress();});
+ seek.addEventListener('change',()=>{if(!seek.disabled&&Number.isFinite(audio.duration))audio.currentTime=Number(seek.value);scrubbing=false;progress();});
+ seek.addEventListener('blur',()=>{if(scrubbing){if(!seek.disabled&&Number.isFinite(audio.duration))audio.currentTime=Number(seek.value);scrubbing=false;progress();}});
+ ['loadedmetadata','durationchange','timeupdate','seeked','emptied'].forEach(event=>audio.addEventListener(event,progress));
+ audio.addEventListener('ended',()=>{if(desired)advance();});
+ audio.addEventListener('error',()=>{if(!desired)return;++generation;desired=false;failed=true;collapsed=false;clearSource();render();});
  new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['lang']});
+ if('ResizeObserver' in window)new ResizeObserver(space).observe(section);
+ section.addEventListener('keydown',e=>{if(e.key==='Escape'&&!collapsed){if(creditOpen){creditOpen=false;render();creditToggle.focus();}else{setCollapsed(true);collapse.focus();}}});
  volume();render();
 })();
 </script>
